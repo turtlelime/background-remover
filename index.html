@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Background Remover — Turtlelime</title>
+<meta name="description" content="Remove image backgrounds free in your browser. No upload, no watermark. A free tool by Turtlelime — Branding & Web Development.">
+<link rel="icon" href="assets/turtlelime-logo.jpg">
+<style>
+  :root{
+    --cream:#FFF8DC; --lime:#84CC16; --lime-light:#A3E635; --lime-pale:#ECFCCB;
+    --dark:#14532D; --ink:#111827; --muted:#4B5563; --card:#FFFFFF;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--cream);color:var(--ink);min-height:100vh;position:relative;overflow-x:hidden}
+  .blob{position:fixed;border-radius:50%;background:var(--lime-light);opacity:.35;z-index:0;pointer-events:none}
+  .blob.a{width:340px;height:340px;top:-140px;right:-120px}
+  .blob.b{width:260px;height:260px;bottom:-110px;left:-100px}
+  .wrap{position:relative;z-index:1;max-width:980px;margin:0 auto;padding:20px 16px 40px}
+  header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand img{width:56px;height:56px;object-fit:cover;border-radius:14px;background:#fff}
+  .wordmark{font-size:28px;font-weight:800;letter-spacing:-.5px;line-height:1}
+  .wordmark .lime{color:var(--lime)}
+  .tagline{font-size:11px;letter-spacing:2.5px;font-weight:700;color:var(--dark);margin-top:4px}
+  .pill{background:var(--dark);color:#fff;font-weight:700;font-size:12px;letter-spacing:1.5px;padding:8px 16px;border-radius:999px}
+  h1{font-size:clamp(34px,6vw,56px);line-height:1.05;margin:34px 0 10px;letter-spacing:-1px}
+  h1 .lime{color:var(--lime)}
+  .sub{color:var(--muted);font-size:17px;max-width:640px;margin:0 0 26px}
+  .card{background:var(--card);border:2px solid var(--lime);border-radius:22px;padding:22px;box-shadow:0 12px 32px rgba(20,83,45,.10)}
+  .drop{border:2.5px dashed var(--lime);border-radius:16px;background:var(--lime-pale);padding:34px 16px;text-align:center;cursor:pointer;transition:background .15s}
+  .drop:hover,.drop.over{background:#D9F99D}
+  .drop strong{font-size:19px}
+  .drop p{color:var(--muted);margin:6px 0 0;font-size:14px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}
+  @media(max-width:640px){.grid{grid-template-columns:1fr}}
+  .pane h3{margin:0 0 8px;font-size:14px;letter-spacing:1.5px;color:var(--dark)}
+  .stage{border-radius:14px;min-height:220px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#F3F4F6}
+  .stage.checker{background-image:linear-gradient(45deg,#E5E7EB 25%,transparent 25%),linear-gradient(-45deg,#E5E7EB 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#E5E7EB 75%),linear-gradient(-45deg,transparent 75%,#E5E7EB 75%);background-size:20px 20px;background-position:0 0,0 10px,10px -10px,-10px 0;background-color:#fff}
+  .stage img,.stage canvas{max-width:100%;max-height:420px;display:block}
+  .empty{color:var(--muted);font-size:14px;padding:24px;text-align:center}
+  .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px;align-items:center}
+  button{border:0;border-radius:999px;padding:14px 28px;font-size:16px;font-weight:700;cursor:pointer}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  .primary{background:var(--lime);color:#fff}
+  .primary:hover:not(:disabled){background:#65A30D}
+  .dark{background:var(--dark);color:#fff}
+  .ghost{background:#fff;border:2px solid var(--lime);color:var(--dark)}
+  .bgpick{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--muted);flex-wrap:wrap}
+  .swatch{width:30px;height:30px;border-radius:50%;border:2px solid #D1D5DB;cursor:pointer;padding:0}
+  .swatch.sel{border-color:var(--dark);box-shadow:0 0 0 2px var(--lime)}
+  #status{margin-top:16px;font-size:15px;color:var(--dark);min-height:22px;font-weight:600}
+  .bar{height:10px;background:#E5E7EB;border-radius:999px;overflow:hidden;margin-top:8px;display:none}
+  .bar i{display:block;height:100%;width:0;background:var(--lime);border-radius:999px;transition:width .3s}
+  .features{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+  .features span{background:#fff;border:1.5px solid var(--lime);color:var(--dark);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:600}
+  footer{margin-top:34px;text-align:center;color:var(--muted);font-size:13.5px;line-height:1.7}
+  footer .services{font-weight:600;color:var(--dark)}
+  footer a{color:var(--dark)}
+  .sitepill{display:inline-block;background:var(--dark);color:#fff!important;text-decoration:none;font-weight:700;padding:7px 18px;border-radius:999px;margin-top:6px}
+</style>
+</head>
+<body>
+<div class="blob a"></div><div class="blob b"></div>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <img src="assets/turtlelime-logo.jpg" alt="Turtlelime logo">
+      <div>
+        <div class="wordmark">turtle<span class="lime">lime</span></div>
+        <div class="tagline">BRANDING &amp; WEB DEVELOPMENT</div>
+      </div>
+    </div>
+    <div class="pill">FREE TOOL</div>
+  </header>
+
+  <h1>Remove Background<br><span class="lime">Free &amp; Private</span></h1>
+  <p class="sub">Upload a photo and get a transparent PNG in seconds. The AI runs inside your browser — your photo is never uploaded to any server.</p>
+
+  <div class="card">
+    <div class="drop" id="drop" role="button" tabindex="0" aria-label="Upload image">
+      <strong>Drop your image here, or click to choose</strong>
+      <p>JPG, PNG or WebP · people, products and pets work best</p>
+    </div>
+    <input type="file" id="file" accept="image/*" hidden>
+
+    <div class="grid">
+      <div class="pane">
+        <h3>YOUR PHOTO</h3>
+        <div class="stage" id="origStage"><div class="empty">No image yet</div></div>
+      </div>
+      <div class="pane">
+        <h3>RESULT</h3>
+        <div class="stage checker" id="resultStage"><div class="empty">Your cut-out will appear here</div></div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="primary" id="removeBtn" disabled>Remove Background</button>
+      <button class="dark" id="downloadBtn" disabled>Download PNG</button>
+      <button class="ghost" id="resetBtn" disabled>New Photo</button>
+      <div class="bgpick" id="bgPick" hidden>
+        <span>Background:</span>
+        <button class="swatch sel" data-bg="transparent" title="Transparent" style="background:repeating-conic-gradient(#E5E7EB 0 25%,#fff 0 50%) 0 0/12px 12px"></button>
+        <button class="swatch" data-bg="#ffffff" title="White" style="background:#fff"></button>
+        <button class="swatch" data-bg="#84CC16" title="Lime" style="background:#84CC16"></button>
+        <button class="swatch" data-bg="#111827" title="Black" style="background:#111827"></button>
+        <input type="color" id="bgColor" value="#FFF8DC" title="Custom colour" style="width:34px;height:30px;border:0;background:none;cursor:pointer">
+      </div>
+    </div>
+    <div id="status"></div>
+    <div class="bar" id="bar"><i id="barFill"></i></div>
+  </div>
+
+  <div class="features">
+    <span>100% free</span><span>No watermark</span><span>No sign-up</span>
+    <span>Photo stays on your device</span><span>Transparent PNG</span>
+  </div>
+
+  <footer>
+    <div class="services">Branding &amp; Brand Identity | Web Development | UI/UX Design | Digital Strategy</div>
+    <div>Where Turtle Meets Lime · Made with 💚 by Turtlelime</div>
+    <a class="sitepill" href="https://www.turtlelime.com" target="_blank" rel="noopener">www.turtlelime.com</a>
+    <div style="margin-top:14px;font-size:12px">
+      AI model: <a href="https://github.com/xuebinqin/U-2-Net" target="_blank" rel="noopener">U²-Net (u2netp)</a> by Xuebin Qin et al., Apache-2.0 ·
+      ONNX export via <a href="https://github.com/danielgatis/rembg" target="_blank" rel="noopener">rembg</a> (MIT) ·
+      Runtime: <a href="https://github.com/microsoft/onnxruntime" target="_blank" rel="noopener">ONNX Runtime Web</a> (MIT).
+      Full licence texts are in the <a href="licenses/U2NET-APACHE-2.0.txt">licenses folder</a> · <a href="NOTICE.txt">NOTICE</a>
+    </div>
+  </footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.js"></script>
+<script>
+(function(){
+  "use strict";
+  var SIZE = 320;
+  var MEAN = [0.485, 0.456, 0.406], STD = [0.229, 0.224, 0.225];
+  var drop = document.getElementById('drop'), fileInput = document.getElementById('file');
+  var origStage = document.getElementById('origStage'), resultStage = document.getElementById('resultStage');
+  var removeBtn = document.getElementById('removeBtn'), downloadBtn = document.getElementById('downloadBtn'),
+      resetBtn = document.getElementById('resetBtn'), statusEl = document.getElementById('status');
+  var bar = document.getElementById('bar'), barFill = document.getElementById('barFill');
+  var bgPick = document.getElementById('bgPick'), bgColor = document.getElementById('bgColor');
+  var img = null, fileName = 'turtlelime-cutout', cutCanvas = null, bg = 'transparent', session = null;
+
+  function setStatus(msg, pct){
+    statusEl.textContent = msg || '';
+    if (pct == null){ bar.style.display = 'none'; }
+    else { bar.style.display = 'block'; barFill.style.width = pct + '%'; }
+  }
+
+  drop.addEventListener('click', function(){ fileInput.click(); });
+  drop.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); fileInput.click(); }});
+  ['dragover','dragenter'].forEach(function(ev){ drop.addEventListener(ev, function(e){ e.preventDefault(); drop.classList.add('over'); }); });
+  ['dragleave','drop'].forEach(function(ev){ drop.addEventListener(ev, function(e){ e.preventDefault(); drop.classList.remove('over'); }); });
+  drop.addEventListener('drop', function(e){ var f = e.dataTransfer.files[0]; if(f) loadFile(f); });
+  fileInput.addEventListener('change', function(){ if(fileInput.files[0]) loadFile(fileInput.files[0]); });
+  document.addEventListener('paste', function(e){
+    var items = (e.clipboardData || {}).items || [];
+    for (var i=0;i<items.length;i++){ if(items[i].type.indexOf('image')===0){ loadFile(items[i].getAsFile()); break; } }
+  });
+
+  function loadFile(file){
+    if (!file || file.type.indexOf('image') !== 0){ setStatus('Please choose an image file.'); return; }
+    fileName = (file.name || 'photo').replace(/\.[^.]+$/, '') + '-no-bg';
+    var url = URL.createObjectURL(file);
+    var image = new Image();
+    image.onload = function(){
+      img = image;
+      origStage.innerHTML = ''; origStage.appendChild(image);
+      resultStage.innerHTML = '<div class="empty">Press “Remove Background”</div>';
+      cutCanvas = null; downloadBtn.disabled = true; bgPick.hidden = true;
+      removeBtn.disabled = false; resetBtn.disabled = false;
+      setStatus('Photo ready. Press Remove Background.');
+    };
+    image.onerror = function(){ setStatus('That image could not be opened. Try JPG or PNG.'); };
+    image.src = url;
+  }
+
+  resetBtn.addEventListener('click', function(){
+    img = null; cutCanvas = null; fileInput.value = '';
+    origStage.innerHTML = '<div class="empty">No image yet</div>';
+    resultStage.innerHTML = '<div class="empty">Your cut-out will appear here</div>';
+    removeBtn.disabled = downloadBtn.disabled = resetBtn.disabled = true;
+    bgPick.hidden = true; setStatus('');
+  });
+
+  function preprocess(image){
+    var c = document.createElement('canvas'); c.width = SIZE; c.height = SIZE;
+    var ctx = c.getContext('2d', { willReadFrequently: true });
+    ctx.drawImage(image, 0, 0, SIZE, SIZE);
+    var data = ctx.getImageData(0, 0, SIZE, SIZE).data;
+    var max = 0, i;
+    for (i = 0; i < data.length; i += 4){
+      if (data[i] > max) max = data[i];
+      if (data[i+1] > max) max = data[i+1];
+      if (data[i+2] > max) max = data[i+2];
+    }
+    if (max === 0) max = 255;
+    var input = new Float32Array(3 * SIZE * SIZE);
+    for (i = 0; i < SIZE * SIZE; i++){
+      for (var ch = 0; ch < 3; ch++){
+        var v = data[i * 4 + ch] / max;
+        input[ch * SIZE * SIZE + i] = (v - MEAN[ch]) / STD[ch];
+      }
+    }
+    return input;
+  }
+
+  async function getSession(){
+    if (session) return session;
+    ort.env.wasm.wasmPaths = 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/';
+    ort.env.wasm.numThreads = 1;
+    setStatus('Downloading AI model (4.4 MB, first time only)…', 25);
+    session = await ort.InferenceSession.create('models/u2netp.onnx', { executionProviders: ['wasm'] });
+    return session;
+  }
+
+  removeBtn.addEventListener('click', async function(){
+    if (!img) return;
+    removeBtn.disabled = true; downloadBtn.disabled = true;
+    try {
+      var sess = await getSession();
+      setStatus('Removing background…', 60);
+      var input = preprocess(img);
+      var tensor = new ort.Tensor('float32', input, [1, 3, SIZE, SIZE]);
+      var feeds = {}; feeds[sess.inputNames[0]] = tensor;
+      var out = await sess.run(feeds);
+      var mask = out[sess.outputNames[0]].data;
+      setStatus('Finishing edges…', 85);
+
+      var min = Infinity, max = -Infinity, i;
+      for (i = 0; i < mask.length; i++){ if (mask[i] < min) min = mask[i]; if (mask[i] > max) max = mask[i]; }
+      var range = (max - min) || 1;
+
+      var maskCanvas = document.createElement('canvas'); maskCanvas.width = SIZE; maskCanvas.height = SIZE;
+      var mctx = maskCanvas.getContext('2d');
+      var mimg = mctx.createImageData(SIZE, SIZE);
+      for (i = 0; i < SIZE * SIZE; i++){
+        var a = Math.round(((mask[i] - min) / range) * 255);
+        // gentle curve: cleaner edges, less halo
+        a = a < 18 ? 0 : a > 242 ? 255 : a;
+        mimg.data[i*4] = mimg.data[i*4+1] = mimg.data[i*4+2] = 255;
+        mimg.data[i*4+3] = a;
+      }
+      mctx.putImageData(mimg, 0, 0);
+
+      cutCanvas = document.createElement('canvas');
+      cutCanvas.width = img.naturalWidth; cutCanvas.height = img.naturalHeight;
+      var cctx = cutCanvas.getContext('2d');
+      cctx.drawImage(img, 0, 0);
+      cctx.globalCompositeOperation = 'destination-in';
+      cctx.imageSmoothingEnabled = true; cctx.imageSmoothingQuality = 'high';
+      cctx.drawImage(maskCanvas, 0, 0, cutCanvas.width, cutCanvas.height);
+
+      renderResult();
+      bgPick.hidden = false; downloadBtn.disabled = false;
+      setStatus('Done! Download your transparent PNG.', 100);
+      setTimeout(function(){ setStatus('Done! Download your transparent PNG.'); }, 600);
+    } catch (err) {
+      console.error(err);
+      setStatus('Something went wrong. Check your internet (first run downloads the model) and try again.');
+    } finally {
+      removeBtn.disabled = false;
+    }
+  });
+
+  function renderResult(){
+    if (!cutCanvas) return;
+    var view = document.createElement('canvas');
+    view.width = cutCanvas.width; view.height = cutCanvas.height;
+    var vctx = view.getContext('2d');
+    if (bg !== 'transparent'){ vctx.fillStyle = bg; vctx.fillRect(0, 0, view.width, view.height); }
+    vctx.drawImage(cutCanvas, 0, 0);
+    resultStage.innerHTML = ''; resultStage.appendChild(view);
+    resultStage.dataset.ready = '1';
+  }
+
+  bgPick.addEventListener('click', function(e){
+    var btn = e.target.closest('.swatch'); if (!btn) return;
+    bgPick.querySelectorAll('.swatch').forEach(function(s){ s.classList.remove('sel'); });
+    btn.classList.add('sel'); bg = btn.dataset.bg; renderResult();
+  });
+  bgColor.addEventListener('input', function(){
+    bgPick.querySelectorAll('.swatch').forEach(function(s){ s.classList.remove('sel'); });
+    bg = bgColor.value; renderResult();
+  });
+
+  downloadBtn.addEventListener('click', function(){
+    if (!cutCanvas) return;
+    var out = document.createElement('canvas');
+    out.width = cutCanvas.width; out.height = cutCanvas.height;
+    var octx = out.getContext('2d');
+    if (bg !== 'transparent'){ octx.fillStyle = bg; octx.fillRect(0, 0, out.width, out.height); }
+    octx.drawImage(cutCanvas, 0, 0);
+    out.toBlob(function(blob){
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = fileName + '.png';
+      a.click();
+      setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+    }, 'image/png');
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+Turtlelime Background Remover — Third-Party Notices
+====================================================
+
+This tool's page, design and glue code are by Turtlelime.
+It uses the following open-source components:
+
+1. U²-Net (u2netp model weights, models/u2netp.onnx)
+   Copyright (c) 2020 Xuebin Qin, Deng-Ping Fan and contributors.
+   Paper: "U2-Net: Going Deeper with Nested U-Structure for Salient
+   Object Detection", Pattern Recognition 2020.
+   Source: https://github.com/xuebinqin/U-2-Net
+   Licensed under the Apache License, Version 2.0.
+   Full text: licenses/U2NET-APACHE-2.0.txt
+   Changes: none to the weights. The ONNX file is the export
+   distributed by the rembg project (see below), used unmodified.
+
+2. rembg (ONNX model distribution)
+   Copyright (c) 2020 Daniel Gatis.
+   Source: https://github.com/danielgatis/rembg
+   Licensed under the MIT License.
+   Full text: licenses/REMBG-MIT.txt
+   Note: rembg's default BRIA RMBG model is NOT used here, because it
+   requires a paid agreement for commercial use. Only the U²-Net
+   (Apache-2.0) model is used.
+
+3. ONNX Runtime Web (inference runtime, loaded from jsDelivr CDN)
+   Copyright (c) Microsoft Corporation.
+   Source: https://github.com/microsoft/onnxruntime
+   Licensed under the MIT License.
+   Full text: licenses/ONNXRUNTIME-MIT.txt
+
+Apache-2.0 and MIT both permit commercial use, modification and
+redistribution, provided the copyright and licence notices above are
+kept. This notice is practical guidance, not legal advice.
